@@ -362,13 +362,13 @@ if [ -f "devices/$TARGET/$DIY_SH" ]; then
 	/bin/bash "devices/$TARGET/$DIY_SH"
 fi
 if [ -f "devices/$TARGET/default-settings" ]; then
-	echo >>package/*/*/my-default-settings/files/etc/uci-defaults/99-default-settings
-	cat "devices/$TARGET/default-settings" >>package/*/*/my-default-settings/files/etc/uci-defaults/99-default-settings
+	mkdir -p files/etc/uci-defaults
+	install -m 0755 "devices/$TARGET/default-settings" files/etc/uci-defaults/98-device-settings
 fi
 cp -Rf ./diy/* ./ || true
 
 step "Openwrt-AutoBuild.yml / Apply patches"
-cp -rn devices/common/patches "devices/$TARGET/"
+cp -r --update=none devices/common/patches "devices/$TARGET/"
 if [ -n "$(ls -A "devices/$TARGET"/*.bin.patch 2>/dev/null)" ]; then
 	git apply "devices/$TARGET"/patches/*.bin.patch
 fi
