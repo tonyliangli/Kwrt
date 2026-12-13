@@ -1,6 +1,6 @@
 --- a/package/feeds/kiddin9/my-default-settings/files/etc/uci-defaults/99-default-settings
 +++ b/package/feeds/kiddin9/my-default-settings/files/etc/uci-defaults/99-default-settings
-@@ -114,4 +114,22 @@
+@@ -114,6 +114,24 @@
  	version=1
  fi
  
@@ -23,3 +23,5 @@
 +fi
 +
  if command -v nginx >/dev/null 2>&1; then
+ 	[ -z "$(uci -q get nginx.default_server)" ] && uci -q batch <<-EOF
+ 		set nginx.default_server=server
