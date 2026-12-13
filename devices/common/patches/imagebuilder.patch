@@ -1,6 +1,6 @@
 --- a/include/image.mk
 +++ b/include/image.mk
-@@ -717,7 +717,7 @@ define Device/Build/kernel
+@@ -754,7 +746,7 @@ define Device/Build/kernel
  endef
  
  define Device/Build/image
@@ -9,7 +9,7 @@
    $$(_TARGET): $(if $(CONFIG_JSON_OVERVIEW_IMAGE_INFO), \
  	  $(BUILD_DIR)/json_info_files/$(call DEVICE_IMG_NAME,$(1),$(2)).json, \
  	  $(BIN_DIR)/$(call DEVICE_IMG_NAME,$(1),$(2))$$(GZ_SUFFIX))
-@@ -755,6 +755,7 @@ define Device/Build/image
+@@ -792,6 +784,7 @@ define Device/Build/image
  	FILE_TYPE=$(word 1,$(subst ., ,$(2))) \
  	FILE_FILESYSTEM="$(1)" \
  	DEVICE_IMG_PREFIX="$(DEVICE_IMG_PREFIX)" \
@@ -17,7 +17,7 @@
  	DEVICE_VENDOR="$(DEVICE_VENDOR)" \
  	DEVICE_MODEL="$(DEVICE_MODEL)" \
  	DEVICE_VARIANT="$(DEVICE_VARIANT)" \
-@@ -861,6 +862,7 @@ define Device/DumpInfo
+@@ -906,6 +899,7 @@ define Device/DumpInfo
  Target-Profile: DEVICE_$(1)
  Target-Profile-Name: $(DEVICE_DISPLAY)
  Target-Profile-Packages: $(DEVICE_PACKAGES)
@@ -90,7 +90,7 @@
 
 --- a/target/imagebuilder/files/Makefile
 +++ b/target/imagebuilder/files/Makefile
-@@ -144,6 +144,33 @@ BUILD_PACKAGES:=$(sort $(DEFAULT_PACKAGES) $($(USER_PROFILE)_PACKAGES) kernel)
+@@ -144,6 +144,28 @@ BUILD_PACKAGES:=$(sort $(DEFAULT_PACKAGES) $($(USER_PROFILE)_PACKAGES) kernel)
  # "-pkgname" in the package list means remove "pkgname" from the package list
  BUILD_PACKAGES:=$(filter-out $(filter -%,$(BUILD_PACKAGES)) $(patsubst -%,%,$(filter -%,$(BUILD_PACKAGES))),$(BUILD_PACKAGES))
  BUILD_PACKAGES:=$(USER_PACKAGES) $(BUILD_PACKAGES)
@@ -101,11 +101,6 @@
 +	endif
 +	ifeq ($(shell test $(IMAGE_SIZE_VALUE) -le 20480 && echo true),true)
 +		XSMALL_FLASH := true
-+	endif
-+endif
-+ifneq ($(findstring usb,$(BUILD_PACKAGES)),)
-+	ifneq ($(XSMALL_FLASH),true)
-+		BUILD_PACKAGES += automount luci-app-diskman
 +	endif
 +endif
 +ifeq ($(SMALL_FLASH),true)
